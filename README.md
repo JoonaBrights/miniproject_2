@@ -4,12 +4,6 @@ Repository for the week 8 miniproject
 
 ## data sources :
 
-video games :
-- https://api-docs.igdb.com/?python#getting-started : 
-    - need a twitch account, 
-    - max 4 requests / seconds,
-    - game endpoint has a lot of information
-- https://steamspy.com/api.php
-    - free to use, no account
-    - max 1 request / min for retrieving all data
+- cheapshark deals from API: https://apidocs.cheapshark.com/#b9b738bf-2916-2a13-e40d-d05bccdce2ba
+- game_sample10.json from https://github.com/torpadeka/steam-games-dataset
 
