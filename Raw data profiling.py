@@ -1,7 +1,7 @@
 
 import pandas as pd
 
-df = pd.read_csv("deals_raw.csv")
+df = pd.read_csv("00_data_source/deals_raw.csv")
 
 profiling_summary = pd.DataFrame({
     "Data Tpye": df.dtypes,
