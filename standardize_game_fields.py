@@ -27,7 +27,7 @@ def standardize_cheapshark(cheapshark_df):
 if __name__ == "__main__":
 
     steam_path = Path("01_bronze/games_sample10.json")
-    cheapshark_path = Path("01_bronze/deals_raw_1.csv")
+    cheapshark_path = Path("01_bronze/deals_raw.csv")
 
     with open(steam_path, encoding="utf-8") as f:
         data = json.load(f)
