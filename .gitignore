@@ -1,4 +1,4 @@
 mini_project_8.pdf
 .~*
 .tmp/*
-__pycache__/*
+*__pycache__*
