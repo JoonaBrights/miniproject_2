@@ -1,3 +1,6 @@
+--CREATE DATABASE GamingGold;
+--go
+
 USE GamingGold;
 GO
 
