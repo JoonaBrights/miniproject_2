@@ -5,8 +5,12 @@ USE GamingGold;
 GO
 
 DROP TABLE IF EXISTS fact_deals;
+DROP TABLE IF EXISTS game_genre;
+DROP TABLE IF EXISTS game_category;
 DROP TABLE IF EXISTS dim_game;
 DROP TABLE IF EXISTS dim_date;
+DROP TABLE IF EXISTS dim_genre;
+DROP TABLE IF EXISTS dim_category;
 GO
 
 CREATE TABLE dim_game (
@@ -48,6 +52,36 @@ CREATE TABLE dim_date (
     month INT NOT NULL,
     month_name VARCHAR(20) NOT NULL,
     day_of_week VARCHAR(20) NOT NULL
+);
+GO
+
+CREATE TABLE dim_genre (
+    genre_key INT PRIMARY KEY,
+    genre NVARCHAR(50) NOT NULL UNIQUE
+);
+GO
+
+CREATE TABLE dim_category (
+    category_key INT PRIMARY KEY,
+    category NVARCHAR(50) NOT NULL UNIQUE
+);
+GO
+
+CREATE TABLE game_genre (
+    genre_key INT NOT NULL,
+    game_key INT NOT NULL,
+    CONSTRAINT PK_game_genre PRIMARY KEY (genre_key, game_key),
+    CONSTRAINT FK_game_genre_genre FOREIGN KEY (genre_key) REFERENCES dim_genre(genre_key),
+    CONSTRAINT FK_game_genre_game FOREIGN KEY (game_key) REFERENCES dim_game(game_key)
+);
+GO
+
+CREATE TABLE game_category (
+    category_key INT NOT NULL,
+    game_key INT NOT NULL,
+    CONSTRAINT PK_game_category PRIMARY KEY (category_key, game_key),
+    CONSTRAINT FK_game_category_category FOREIGN KEY (category_key) REFERENCES dim_category(category_key),
+    CONSTRAINT FK_game_category_game FOREIGN KEY (game_key) REFERENCES dim_game(game_key)
 );
 GO
 
