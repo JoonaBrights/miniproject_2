@@ -56,6 +56,22 @@ The following tables are created and populated:
 
 TODO: Add the final Power BI report location, database connection and refresh instructions.
 
+### 7. RESET THE DB
+run in sql
+USE GamingGold;
+
+BEGIN TRANSACTION;
+
+DELETE FROM fact_deals;
+DELETE FROM game_genre;
+DELETE FROM game_category;
+
+DELETE FROM dim_game;
+DELETE FROM dim_date;
+DELETE FROM dim_genre;
+DELETE FROM dim_category;
+
+COMMIT TRANSACTION;
 ## Project Contributors
 
 Team members:

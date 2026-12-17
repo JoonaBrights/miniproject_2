@@ -29,17 +29,6 @@ CREATE TABLE dim_game (
     windows BIT NULL,
     mac BIT NULL,
     linux BIT NULL,
-    genre NVARCHAR(500) NULL,
-    is_indie BIT NULL,
-    is_adventure BIT NULL,
-    is_action BIT NULL,
-    is_simulation BIT NULL,
-    is_rpg BIT NULL,
-    is_strategy BIT NULL,
-    is_early_access BIT NULL,
-    categorie NVARCHAR(1000) NULL,
-    is_singleplayer BIT NULL,
-    is_multiplayer BIT NULL,
     has_coop BIT NULL
 );
 GO
@@ -111,14 +100,14 @@ SELECT
     (SELECT COUNT(*) FROM dim_game) AS total_games,
     (SELECT COUNT(*) FROM dim_date) AS total_dates;
 
-SELECT 
-    g.is_indie,
+SELECT
+    dg.genre,
     COUNT(f.deal_key) AS deal_count,
     ROUND(AVG(f.price), 2) AS avg_price,
     ROUND(AVG(f.sale_price), 2) AS avg_sale_price,
     ROUND(AVG(f.savings_pct), 2) AS avg_discount_pct
 FROM fact_deals f
-JOIN dim_game g ON f.game_key = g.game_key
-GROUP BY g.is_indie;
-
+JOIN game_genre gg ON f.game_key = gg.game_key
+JOIN dim_genre dg ON gg.genre_key = dg.genre_key
+GROUP BY dg.genre;
 
